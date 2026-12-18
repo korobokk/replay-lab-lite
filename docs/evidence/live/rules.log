@@ -1,0 +1,5 @@
+Offline pattern check, full file. No Splunk scheduler or delivery.
+Log lines: 23511   Sources: 15
+Sources: api1, api2, balance, cache, edge, grafana, hello, linux, load, mq, primary, prom, standby, web, worker
+Replay service unavailable: 23 matching lines
+Replay WAF warning: 17 matching lines

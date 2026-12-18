@@ -1,0 +1,10 @@
+2026-12-18  SHA-256  release vs. running containers
+main.py  0beeceea9e2449b640d99aa4945b665192ef4858f6999c6a59ffb9e44ea9d6aa  api1 + api2 + compact
+engine.py  7c827faaa58777818d824c275595e18098f2ca41bca8cc72591b244e37ae2e27  api1 + api2 + compact
+market.py  a11af7fb584c9e23991ca78d43f626346b8f91a83f173fcaefedbab4a631130d  api1 + api2 + compact
+jobs.py  5e6c79ed4daefa69dc526530e18be517ffbe15f7e0efb3ec801426bdc60e089f  api1 + api2 + compact
+compact.py  ead33408b48040e04d3067a691e2f6118b9e1527f9e75ee9ef78a88cd09ba11d  compact
+compact.sql  48663ca8c3340685835bd2b30c3f32624617095b647338138108514f9cd89ab5  compact
+index.html  56b6b8f3bccb028c44fe3022897f17e396ea8f5d21d5636a00dae7b4f61e11a9  web + compact
+assets/index-CrqiJJFU.js  9e5ce623017ed58161b247add9e0fb0b0d6b5cc0d14e5238aa4f4f69e3a0a792  web + compact
+assets/index-D3PKSgxZ.css  4c2c65748a353bc976cd382bede6ef6abc08ff99692797287063ae0195c956db  web + compact

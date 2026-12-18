@@ -1,0 +1,11 @@
+ok: 43200 minutes, re-login, resume, order, close and both CSV snapshots
+Anchored 75 bars at 726
++1m 75 726
++5m 75 726
++15m 75 726
++1h 75 726
++4h 75 726
+Historical coordinates unchanged 100
+PASS entry, SL/TP drag, conflicting entries, cancel/outside/invalid, reload and drawing priority
+PASS time modes, positions, toast, SL/TP, breakeven, resume and responsive layout
+PASS registration, BTCUSDT, 5m, drawing actions, market order, step, resume, close, relative CSV, finish, UTC journal

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img"><title>Как журнал превращается в CSV</title><desc>Диаграмма последовательности. API создаёт задание, а отдельный обработчик собирает файл в фоне.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<g transform="translate(54 34) scale(1.375)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></g>
+<text x="99" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="1.6">REPLAY LAB LITE</text>
+<text x="352" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#435c75" text-anchor="start" letter-spacing="1.4">УЧЕБНЫЙ СТЕНД   /   K3D-LITE</text>
+<text x="1545" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#007969" text-anchor="end" letter-spacing="1">03   /   05</text>
+<text x="54" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="-1.1">Как журнал превращается в CSV</text>
+<text x="56" y="167" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Диаграмма последовательности. API создаёт задание, а отдельный обработчик собирает файл в фоне.</text>
+<path d="M55 829H1545" fill="none" stroke="#cddae6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(56 850) scale(1.0833333333333333)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></g>
+<text x="96" y="871" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#102b48" text-anchor="start" letter-spacing="0">В очереди хранится ID задания. Повторная доставка безопасна: worker обрабатывает только задания со статусом queued.</text>
+<rect x="52" y="209" width="250" height="66" rx="12" fill="#f1f5fa" stroke="none" stroke-width="1.7" />
+<g transform="translate(67 227) scale(1.25)" fill="none" stroke="#165dae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></g>
+<text x="110" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">Браузер</text>
+<path d="M177 283V802" fill="none" stroke="#c3d1df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="357" y="209" width="250" height="66" rx="12" fill="#f1f5fa" stroke="none" stroke-width="1.7" />
+<g transform="translate(372 227) scale(1.25)" fill="none" stroke="#165dae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></g>
+<text x="415" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">FastAPI</text>
+<path d="M482 283V802" fill="none" stroke="#c3d1df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="665" y="209" width="250" height="66" rx="12" fill="#f1f5fa" stroke="none" stroke-width="1.7" />
+<g transform="translate(680 227) scale(1.25)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></g>
+<text x="723" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">PostgreSQL</text>
+<path d="M790 283V802" fill="none" stroke="#c3d1df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="977" y="209" width="250" height="66" rx="12" fill="#f1f5fa" stroke="none" stroke-width="1.7" />
+<g transform="translate(992 227) scale(1.25)" fill="none" stroke="#6349b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></g>
+<text x="1035" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">RabbitMQ</text>
+<path d="M1102 283V802" fill="none" stroke="#c3d1df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1290" y="209" width="250" height="66" rx="12" fill="#f1f5fa" stroke="none" stroke-width="1.7" />
+<g transform="translate(1305 227) scale(1.25)" fill="none" stroke="#6349b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path></g>
+<text x="1348" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">Worker</text>
+<path d="M1415 283V802" fill="none" stroke="#c3d1df" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M182 333 L476 333" fill="none" stroke="#165dae" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M465 326.62 L476 333 L465 339.38" fill="none" stroke="#165dae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="234.75" y="298" width="189.5" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="329.5" y="319" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#165dae" text-anchor="middle" letter-spacing="0">Экспорт журнала</text>
+<path d="M487 389 L784 389" fill="none" stroke="#007969" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M773 382.62 L784 389 L773 395.38" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="512" y="354" width="248" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="636" y="375" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#007969" text-anchor="middle" letter-spacing="0">INSERT в export_jobs</text>
+<path d="M487 445 L1096 445" fill="none" stroke="#6349b1" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1085 438.62 L1096 445 L1085 451.38" fill="none" stroke="#6349b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="603.65" y="410" width="376.7" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="792" y="431" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#6349b1" text-anchor="middle" letter-spacing="0">Публикация ID в очередь journal</text>
+<path d="M1097 501 L488 501" fill="none" stroke="#6349b1" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M499 507.38 L488 501 L499 494.62" fill="none" stroke="#6349b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="644.6" y="466" width="294.79999999999995" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="792" y="487" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#6349b1" text-anchor="middle" letter-spacing="0">Подтверждение публикации</text>
+<path d="M1107 557 L1409 557" fill="none" stroke="#6349b1" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1398 550.62 L1409 557 L1398 563.38" fill="none" stroke="#6349b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1187.15" y="522" width="142.7" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="1258.5" y="543" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#6349b1" text-anchor="middle" letter-spacing="0">Доставка ID</text>
+<path d="M1410 613 L796 613" fill="none" stroke="#007969" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M807 619.38 L796 613 L807 606.62" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="914.15" y="578" width="376.7" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="1102.5" y="599" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#007969" text-anchor="middle" letter-spacing="0">Чтение сделок на момент запроса</text>
+<path d="M1410 669 L796 669" fill="none" stroke="#007969" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M807 675.38 L796 669 L807 662.62" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="896.6" y="634" width="411.79999999999995" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="1102.5" y="655" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#007969" text-anchor="middle" letter-spacing="0">Запись CSV и статуса done · COMMIT</text>
+<path d="M1410 725 L1108 725" fill="none" stroke="#6349b1" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M1119 731.38 L1108 725 L1119 718.62" fill="none" stroke="#6349b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1157.9" y="690" width="201.2" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="1258.5" y="711" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#6349b1" text-anchor="middle" letter-spacing="0">ACK после записи</text>
+<path d="M182 725 L476 725" fill="none" stroke="#165dae" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M465 718.62 L476 725 L465 731.38" fill="none" stroke="#165dae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="246.45" y="690" width="166.1" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="329.5" y="711" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#165dae" text-anchor="middle" letter-spacing="0">Скачать по ID</text>
+<path d="M487 751 L784 751" fill="none" stroke="#007969" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M773 744.62 L784 751 L773 757.38" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="570.5" y="716" width="131" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="636" y="737" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#007969" text-anchor="middle" letter-spacing="0">Чтение CSV</text>
+<path d="M477 793 L183 793" fill="none" stroke="#165dae" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M194 799.38 L183 793 L194 786.62" fill="none" stroke="#165dae" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="252.3" y="758" width="154.39999999999998" height="27" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<text x="329.5" y="779" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#165dae" text-anchor="middle" letter-spacing="0">Готовый файл</text>
+</svg>

@@ -1,0 +1,6 @@
+2026-12-18T12:33:51+00:00 TLS IP ACL from 127.0.0.1 and 127.0.0.2 ['200', '403']
+2026-12-18T12:33:51+00:00 Grafana {'database': 'ok', 'version': '12.1.1', 'commit': 'df5de8219b41d1e639e003bf5f3a85913761d167'}
+2026-12-18T12:33:51+00:00 hello: {"message":"hello-world"}
+2026-12-18T12:33:52+00:00 collector: sources ['api1', 'api2', 'balance', 'cache', 'edge', 'grafana', 'hello', 'linux', 'load', 'mq', 'primary', 'prom', 'standby', 'web', 'worker'] events 22867
+2026-12-18T12:34:52+00:00 HTTPS rate status [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429]
+2026-12-18T12:35:59+00:00 WAF method and type [403, 415]

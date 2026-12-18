@@ -1,0 +1,52 @@
+time="2026-12-13T14:54:11Z" level=warning msg="Request Failed" error="Get \"http://balance:8080/api/health\": dial tcp 10.43.216.87:8080: connect: connection refused"
+time="2026-12-13T14:54:11Z" level=warning msg="Request Failed" error="Get \"http://balance:8080/api/health\": dial tcp 10.43.216.87:8080: connect: connection refused"
+time="2026-12-13T14:54:11Z" level=warning msg="Request Failed" error="Get \"http://balance:8080/api/health\": dial tcp 10.43.216.87:8080: connect: connection refused"
+time="2026-12-13T14:54:11Z" level=warning msg="Request Failed" error="Get \"http://balance:8080/api/health\": dial tcp 10.43.216.87:8080: connect: connection refused"
+time="2026-12-13T14:54:11Z" level=warning msg="Request Failed" error="Get \"http://balance:8080/api/health\": dial tcp 10.43.216.87:8080: connect: connection refused"
+time="2026-12-13T14:54:11Z" level=warning msg="Request Failed" error="Get \"http://balance:8080/api/health\": dial tcp 10.43.216.87:8080: connect: connection refused"
+
+
+  █ THRESHOLDS
+
+    api1
+    ✓ 'count>0' count=217
+
+    api2
+    ✓ 'count>0' count=217
+
+    http_req_failed
+    ✗ 'rate<0.01' rate=1.36%
+
+
+  █ TOTAL RESULTS
+
+    checks_total.......................: 440    43.699881/s
+    checks_succeeded...................: 98.63% 434 out of 440
+    checks_failed......................: 1.36%  6 out of 440
+
+    ✗ HTTP 200
+      ↳  98% — ✓ 434 / ✗ 6
+
+    CUSTOM
+    api1....................................................................: 217   21.551987/s
+    api2....................................................................: 217   21.551987/s
+
+    HTTP
+    http_req_duration.......................................................: avg=1.3ms  min=0s       med=1.09ms  max=3.92ms p(90)=2.16ms  p(95)=2.62ms
+      { expected_response:true }............................................: avg=1.31ms min=586.84µs med=1.09ms  max=3.92ms p(90)=2.16ms  p(95)=2.62ms
+    http_req_failed.........................................................: 1.36% 6 out of 440
+    http_reqs...............................................................: 440   43.699881/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=91.5ms min=80.77ms  med=82.02ms max=1.11s  p(90)=82.98ms p(95)=83.83ms
+    iterations..............................................................: 440   43.699881/s
+    vus.....................................................................: 4     min=4        max=4
+    vus_max.................................................................: 4     min=4        max=4
+
+    NETWORK
+    data_received...........................................................: 74 kB 7.4 kB/s
+    data_sent...............................................................: 34 kB 3.4 kB/s
+
+
+
+time="2026-12-13T14:54:21Z" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"

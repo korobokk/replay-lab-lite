@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img"><title>Отказ базы данных и брокера сообщений</title><desc>Два независимых опыта в одном кластере. У PostgreSQL переключение выполняет скрипт, у RabbitMQ — сам кластер.</desc>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7" />
+<g transform="translate(54 34) scale(1.375)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></g>
+<text x="99" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="1.6">REPLAY LAB LITE</text>
+<text x="352" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="600" fill="#435c75" text-anchor="start" letter-spacing="1.4">УЧЕБНЫЙ СТЕНД   /   K3D-LITE</text>
+<text x="1545" y="59" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#007969" text-anchor="end" letter-spacing="1">04   /   05</text>
+<text x="54" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="-1.1">Отказ базы данных и брокера сообщений</text>
+<text x="56" y="167" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Два независимых опыта в одном кластере. У PostgreSQL переключение выполняет скрипт, у RabbitMQ — сам кластер.</text>
+<path d="M55 829H1545" fill="none" stroke="#cddae6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" />
+<g transform="translate(56 850) scale(1.0833333333333333)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></g>
+<text x="96" y="871" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="600" fill="#102b48" text-anchor="start" letter-spacing="0">Ограничение стенда: все поды работают на одном хосте. При отказе хоста весь стенд недоступен.</text>
+<rect x="54" y="204" width="724" height="597" rx="19" fill="#edf7f6" stroke="none" stroke-width="1.7" />
+<text x="76" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#007969" text-anchor="start" letter-spacing="1.3">POSTGRESQL   /   ПОТОКОВАЯ РЕПЛИКАЦИЯ</text>
+<rect x="820" y="204" width="726" height="597" rx="19" fill="#f4f2fb" stroke="none" stroke-width="1.7" />
+<text x="842" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#6349b1" text-anchor="start" letter-spacing="1.3">RABBITMQ   /   КВОРУМНАЯ ОЧЕРЕДЬ JOURNAL</text>
+<rect x="79" y="281" width="250" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(97 305) scale(1.2916666666666667)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></g>
+<text x="140" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">primary-0</text>
+<text x="99" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Запись · до сбоя</text>
+<rect x="502" y="281" width="250" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(520 305) scale(1.2916666666666667)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></g>
+<text x="563" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">standby-0</text>
+<text x="522" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Реплика</text>
+<path d="M339 334 L492 334" fill="none" stroke="#007969" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M481 327.62 L492 334 L481 340.38" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="416" y="319" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#007969" text-anchor="middle" letter-spacing="0">поток WAL</text>
+<text x="80" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102b48" text-anchor="start" letter-spacing="0">Скрипт закрывает доступ через pg, останавливает</text>
+<text x="80" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102b48" text-anchor="start" letter-spacing="0">старый узел и повышает реплику до ведущего узла.</text>
+<path d="M623 480 L623 516" fill="none" stroke="#007969" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M629.38 505 L623 516 L616.62 505" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="389" y="507" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#007969" text-anchor="middle" letter-spacing="0">Сервис pg меняет адрес назначения</text>
+<rect x="79" y="526" width="250" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(97 550) scale(1.2916666666666667)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></g>
+<text x="140" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">primary-0</text>
+<text x="99" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Новая реплика</text>
+<rect x="502" y="526" width="250" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(520 550) scale(1.2916666666666667)" fill="none" stroke="#007969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></g>
+<text x="563" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">standby-0</text>
+<text x="522" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Запись · после сбоя</text>
+<path d="M492 580 L339 580" fill="none" stroke="#007969" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M350 586.38 L339 580 L350 573.62" fill="none" stroke="#007969" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<text x="416" y="566" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="600" fill="#007969" text-anchor="middle" letter-spacing="0">поток WAL</text>
+<text x="80" y="692" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#007969" text-anchor="start" letter-spacing="0">4,52 с до подтверждённой записи</text>
+<text x="80" y="732" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Разовый замер: API прочитал сессию и записал ордер.</text>
+<text x="80" y="765" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Резервная копия проверена в отдельной базе.</text>
+<rect x="846" y="281" width="202" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(864 305) scale(1.2916666666666667)" fill="none" stroke="#6349b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></g>
+<text x="907" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">mq-0</text>
+<text x="866" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Лидер</text>
+<rect x="1082" y="281" width="202" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(1100 305) scale(1.2916666666666667)" fill="none" stroke="#6349b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></g>
+<text x="1143" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">mq-1</text>
+<text x="1102" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Реплика</text>
+<rect x="1318" y="281" width="202" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(1336 305) scale(1.2916666666666667)" fill="none" stroke="#6349b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></g>
+<text x="1379" y="330" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">mq-2</text>
+<text x="1338" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Реплика</text>
+<text x="847" y="433" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102b48" text-anchor="start" letter-spacing="0">Сбой лидера после подтверждения задания № 6.</text>
+<text x="847" y="466" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" fill="#102b48" text-anchor="start" letter-spacing="0">Два оставшихся узла избирают нового лидера.</text>
+<path d="M1183 480 L1183 516" fill="none" stroke="#6349b1" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M1189.38 505 L1183 516 L1176.62 505" fill="none" stroke="#6349b1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="846" y="526" width="202" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(864 550) scale(1.2916666666666667)" fill="none" stroke="#b93946" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></g>
+<text x="907" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">mq-0</text>
+<text x="866" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Недоступен</text>
+<rect x="1082" y="526" width="202" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(1100 550) scale(1.2916666666666667)" fill="none" stroke="#6349b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></g>
+<text x="1143" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">mq-1</text>
+<text x="1102" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Новый лидер</text>
+<rect x="1318" y="526" width="202" height="109" rx="14" fill="#ffffff" stroke="#c4d2df" stroke-width="1.7" />
+<g transform="translate(1336 550) scale(1.2916666666666667)" fill="none" stroke="#6349b1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></g>
+<text x="1379" y="575" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b48" text-anchor="start" letter-spacing="0">mq-2</text>
+<text x="1338" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Реплика</text>
+<text x="847" y="692" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#6349b1" text-anchor="start" letter-spacing="0">Кворум сохранился: 2 узла из 3</text>
+<text x="847" y="732" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Worker обработал старое задание № 6 и новое № 7.</text>
+<text x="847" y="765" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="400" fill="#435c75" text-anchor="start" letter-spacing="0">Файлы CSV совпали после смены лидера.</text>
+</svg>

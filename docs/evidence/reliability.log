@@ -1,0 +1,11 @@
+2026-12-13T14:54:12+00:00 pg_dump 12556 bytes; separate db restore_20261213t145410z source 1|2.13806451|34282b35c0572e1505d15d971f1aae61 restored 1|2.13806451|34282b35c0572e1505d15d971f1aae61
+2026-12-13T14:57:15+00:00 confirmed job 6 paused consumer {'mq-0': 'leader', 'mq-1': 'follower', 'mq-2': 'follower'}
+2026-12-13T14:57:16+00:00 SIGKILL mq-0 mq
+2026-12-13T14:57:17+00:00 after crash {'mq-1': 'leader', 'mq-2': 'follower'}
+2026-12-13T14:57:26+00:00 both exports completed and match 6 7
+2026-12-13T14:57:31+00:00 before crash primary -> standby streaming; API session replicated 8
+2026-12-13T14:57:31+00:00 SIGKILL primary-0 primary
+2026-12-13T14:57:33+00:00 former primary stopped; standby has row 0
+2026-12-13T14:57:35+00:00 post-promotion read and API order 8 version 1; observed seconds 4.52
+2026-12-13T14:57:39+00:00 replication restored standby -> primary former data retained
+2026-12-13T14:57:52+00:00 pg_dump 13856 bytes; separate db restore_20261213t145750z source 15|0.85593949|3ad48265706186f322636eb4ed107023 restored 15|0.85593949|3ad48265706186f322636eb4ed107023

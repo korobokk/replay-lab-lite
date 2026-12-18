@@ -1,0 +1,12 @@
+replay_cache_total{outcome="miss"} 4.0
+replay_cache_total{outcome="hit"} 6.0
+replay_cache_created{outcome="miss"} 1.7971739940392208e+09
+replay_cache_created{outcome="hit"} 1.797173997240261e+09
+replay_exports_completed_total 0.0
+replay_exports_completed_created 1.7971739773616216e+09
+replay_minutes_processed_total 15.0
+replay_minutes_processed_created 1.7971739773617063e+09
+replay_trades_closed_total 1.0
+replay_trades_closed_created 1.7971739773617213e+09
+replay_sessions_created_total 1.0
+replay_sessions_created_created 1.7971739773617315e+09

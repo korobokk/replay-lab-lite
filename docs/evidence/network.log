@@ -1,0 +1,18 @@
+2026-12-13T14:54:11+00:00 hello: {"message":"hello-world"}
+2026-12-13T14:54:11+00:00 collector: sources ['api1', 'api2', 'balance', 'cache', 'edge', 'grafana', 'hello', 'linux', 'mq', 'primary', 'prom', 'standby', 'web', 'worker'] events 2392
+2026-12-13T14:54:13+00:00 hello -> pg blocked; api1 -> pg allowed
+2026-12-13T14:54:13+00:00 removed api1 permission: connection failed while api2 still works
+2026-12-13T14:54:13+00:00 rule restored; api1 -> pg allowed
+2026-12-13T14:54:58+00:00 WAF method and type [403, 415]
+2026-12-13T14:57:50+00:00 hello: {"message":"hello-world"}
+2026-12-13T14:57:50+00:00 collector: sources ['api1', 'api2', 'balance', 'cache', 'edge', 'grafana', 'hello', 'linux', 'load', 'mq', 'primary', 'prom', 'standby', 'web', 'worker'] events 3538
+2026-12-13T14:58:01+00:00 HTTPS rate status [200, 200, 200, 200, 200, 200, 200, 200, 429, 429, 429]
+2026-12-13T14:59:05+00:00 HTTPS rate status [200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 429]
+2026-12-13T15:01:04+00:00 TLS IP ACL from 127.0.0.1 and 127.0.0.2 ['200', '403']
+2026-12-13T15:01:04+00:00 Grafana {'database': 'ok', 'version': '12.1.1', 'commit': 'df5de8219b41d1e639e003bf5f3a85913761d167'}
+2026-12-13T15:01:04+00:00 hello: {"message":"hello-world"}
+2026-12-13T15:01:04+00:00 collector: sources ['api1', 'api2', 'balance', 'cache', 'edge', 'grafana', 'hello', 'linux', 'load', 'mq', 'primary', 'prom', 'standby', 'web', 'worker'] events 7136
+2026-12-13T15:01:52+00:00 TLS IP ACL from 127.0.0.1 and 127.0.0.2 ['200', '403']
+2026-12-13T15:01:52+00:00 Grafana {'database': 'ok', 'version': '12.1.1', 'commit': 'df5de8219b41d1e639e003bf5f3a85913761d167'}
+2026-12-13T15:01:53+00:00 hello: {"message":"hello-world"}
+2026-12-13T15:01:53+00:00 collector: sources ['api1', 'api2', 'balance', 'cache', 'edge', 'grafana', 'hello', 'linux', 'load', 'mq', 'primary', 'prom', 'standby', 'web', 'worker'] events 7164

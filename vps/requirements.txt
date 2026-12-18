@@ -1,0 +1,7 @@
+fastapi==0.168.0
+uvicorn==0.56.0
+websockets==17.4
+httpx==0.28.1
+argon2-cffi==25.1.0
+email-validator==2.3.0
+prometheus-client==0.22.1

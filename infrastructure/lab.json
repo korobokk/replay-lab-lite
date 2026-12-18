@@ -1,0 +1,8 @@
+{
+  "market":"bybit",
+  "origin":"https://localhost:8443",
+  "acl":["127.0.0.1","172.16.0.0/12","192.168.0.0/16","10.0.0.0/8"],
+  "log_host":"host.docker.internal",
+  "log_port":9448,
+  "admin_email":"owner@example.com"
+}

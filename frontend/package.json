@@ -1,0 +1,23 @@
+{
+  "name": "replay-lab-lite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "lightweight-charts": "5.0.9",
+    "lucide-react": "0.545.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "playwright": "1.60.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "vite": "6.4.2"
+  }
+}

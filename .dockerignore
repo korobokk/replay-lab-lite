@@ -1,0 +1,13 @@
+*
+!database/
+!database/schema.sql
+!backend/
+!backend/*.py
+!backend/compact.sql
+!vps/
+!vps/requirements.txt
+!backend/requirements.txt
+!frontend/
+!frontend/dist/
+!frontend/dist/**
+!frontend/nginx.conf
