@@ -3,14 +3,14 @@
 import httpx
 import json
 import secrets
-import ssl
+import pki
 import sys
 import time
 from websockets.sync.client import connect
 
 from lab import ROOT, record, wait, stamp
 
-ssl_ctx = ssl.create_default_context(cafile=str(ROOT / ".local/tls.crt"))
+ssl_ctx = pki.context()
 base = "https://localhost:8443"
 props = dict(
     name="QA " + stamp,
@@ -139,6 +139,9 @@ def product():
     admin.do("role", target=uid, active=False, role="user")
     assert b.do("list").get("login")
     rec("admin disabled test user and revoked session")
+    for session in (a, b, admin):
+        session.ws.close()
+    return job2
 
 
 def waf():

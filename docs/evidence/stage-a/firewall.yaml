@@ -1,0 +1,1609 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"alerts","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":9093,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"alertmanager"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T12:59:03Z"
+    generation: 1
+    name: alerts
+    namespace: lite
+    resourceVersion: "11141"
+    uid: e50fc290-d21f-4bd0-89c1-89f077f881fd
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 9093
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: alertmanager
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"api1","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"balance"}}}],"ports":[{"port":8000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"api1"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: api1
+    namespace: lite
+    resourceVersion: "616"
+    uid: ec0b2494-5971-4fdd-9296-b5c0cf4bbf4d
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: balance
+      ports:
+      - port: 8000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: api1
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"api2","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"balance"}}}],"ports":[{"port":8000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"api2"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: api2
+    namespace: lite
+    resourceVersion: "617"
+    uid: fc282f80-9860-48e1-9a78-1fd0b106a6fc
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: balance
+      ports:
+      - port: 8000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: api2
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"balance","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"edge"}}},{"podSelector":{"matchLabels":{"app":"load"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"balance"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: balance
+    namespace: lite
+    resourceVersion: "615"
+    uid: bd85d337-8ed8-49f0-8011-0031428101d2
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: edge
+      - podSelector:
+          matchLabels:
+            app: load
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: balance
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"broker","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"api1"}}},{"podSelector":{"matchLabels":{"app":"api2"}}},{"podSelector":{"matchLabels":{"app":"worker"}}}],"ports":[{"port":5672,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"mq"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: broker
+    namespace: lite
+    resourceVersion: "611"
+    uid: c5999a98-7bb7-44cb-bfad-7493e3b7b4c8
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: api1
+      - podSelector:
+          matchLabels:
+            app: api2
+      - podSelector:
+          matchLabels:
+            app: worker
+      ports:
+      - port: 5672
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: mq
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"cache","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"api1"}}},{"podSelector":{"matchLabels":{"app":"api2"}}}],"ports":[{"port":6379,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"cache"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: cache
+    namespace: lite
+    resourceVersion: "610"
+    uid: 478e5a75-f895-4852-ba8e-59292ed21072
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: api1
+      - podSelector:
+          matchLabels:
+            app: api2
+      ports:
+      - port: 6379
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: cache
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"cluster","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"mq"}}}],"ports":[{"port":4369,"protocol":"TCP"},{"port":25672,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"mq"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: cluster
+    namespace: lite
+    resourceVersion: "612"
+    uid: 217ba5da-1b82-4276-83b5-d581eeee3e37
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: mq
+      ports:
+      - port: 4369
+        protocol: TCP
+      - port: 25672
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: mq
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"dashboard","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"grafana"}}}],"ports":[{"port":9090,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"prom"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: dashboard
+    namespace: lite
+    resourceVersion: "618"
+    uid: a8085aae-8773-4716-92b5-de2327dd249b
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: grafana
+      ports:
+      - port: 9090
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: prom
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"db-primary","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"api1"}}},{"podSelector":{"matchLabels":{"app":"api2"}}},{"podSelector":{"matchLabels":{"app":"worker"}}},{"podSelector":{"matchLabels":{"app":"standby"}}},{"podSelector":{"matchLabels":{"app":"primary"}}}],"ports":[{"port":5432,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"primary"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 3
+    name: db-primary
+    namespace: lite
+    resourceVersion: "1940"
+    uid: 55bb96e5-9cfd-478b-b3a8-0a9de04b44b2
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: api1
+      - podSelector:
+          matchLabels:
+            app: api2
+      - podSelector:
+          matchLabels:
+            app: worker
+      - podSelector:
+          matchLabels:
+            app: standby
+      - podSelector:
+          matchLabels:
+            app: primary
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: primary
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"db-standby","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"api1"}}},{"podSelector":{"matchLabels":{"app":"api2"}}},{"podSelector":{"matchLabels":{"app":"worker"}}},{"podSelector":{"matchLabels":{"app":"standby"}}},{"podSelector":{"matchLabels":{"app":"primary"}}}],"ports":[{"port":5432,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"standby"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: db-standby
+    namespace: lite
+    resourceVersion: "609"
+    uid: c67d99ae-2b38-453c-8e85-6068ac1e154b
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: api1
+      - podSelector:
+          matchLabels:
+            app: api2
+      - podSelector:
+          matchLabels:
+            app: worker
+      - podSelector:
+          matchLabels:
+            app: standby
+      - podSelector:
+          matchLabels:
+            app: primary
+      ports:
+      - port: 5432
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: standby
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"deny-inbound","namespace":"lite"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: deny-inbound
+    namespace: lite
+    resourceVersion: "607"
+    uid: 6cdfbc7e-ccc1-433f-b643-d76d6257aa96
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"deny-outbound","namespace":"lite"},"spec":{"podSelector":{},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: deny-outbound
+    namespace: lite
+    resourceVersion: "11343"
+    uid: 38726e9b-af79-4c7c-a019-2dcd19b58412
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"gateway","namespace":"lite"},"spec":{"ingress":[{"from":[{"ipBlock":{"cidr":"0.0.0.0/0"}}],"ports":[{"port":8443,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"edge"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:14Z"
+    generation: 1
+    name: gateway
+    namespace: lite
+    resourceVersion: "933"
+    uid: 406bd7bc-35dc-406e-b7a3-33f2ef739c86
+  spec:
+    ingress:
+    - from:
+      - ipBlock:
+          cidr: 0.0.0.0/0
+      ports:
+      - port: 8443
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: edge
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"market","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"api1"}}},{"podSelector":{"matchLabels":{"app":"api2"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"market"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T12:59:03Z"
+    generation: 1
+    name: market
+    namespace: lite
+    resourceVersion: "11140"
+    uid: 5ee9a845-44a1-4ba2-86ee-918a0be6aabf
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: api1
+      - podSelector:
+          matchLabels:
+            app: api2
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: market
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"notify","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"alertmanager"}}}],"ports":[{"port":8085,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"notifications"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T12:59:03Z"
+    generation: 1
+    name: notify
+    namespace: lite
+    resourceVersion: "11142"
+    uid: 0b0e9a74-3c06-4e1e-a741-4b065d12c569
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: alertmanager
+      ports:
+      - port: 8085
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: notifications
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-api1","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":8000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"api1"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-api1
+    namespace: lite
+    resourceVersion: "1057"
+    uid: f4ade6ba-8209-4d51-85d2-c2d3d68f8874
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 8000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: api1
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-api2","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":8000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"api2"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-api2
+    namespace: lite
+    resourceVersion: "1065"
+    uid: 3e614fe7-4433-429e-b86d-c08392336514
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 8000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: api2
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-balance","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":8404,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"balance"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-balance
+    namespace: lite
+    resourceVersion: "1097"
+    uid: 12c5aac5-d2d1-45b3-9a02-e7cc2536dbd0
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 8404
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: balance
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-cache","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":9121,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"cache"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:14Z"
+    generation: 1
+    name: observe-cache
+    namespace: lite
+    resourceVersion: "1052"
+    uid: 509ba98a-980f-4ce9-91aa-5e2741030bd1
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 9121
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: cache
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-edge","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":9113,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"edge"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-edge
+    namespace: lite
+    resourceVersion: "1079"
+    uid: 3a52dbf5-8bbe-4ccd-9f4d-f585eeb8fba2
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 9113
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: edge
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-grafana","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":3000,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"grafana"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-grafana
+    namespace: lite
+    resourceVersion: "1132"
+    uid: 02d726ac-940c-4d51-b9f7-083ee4ff6ae7
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 3000
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: grafana
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-hello","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"hello"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-hello
+    namespace: lite
+    resourceVersion: "1092"
+    uid: 064d41a8-d162-415a-8c64-efd3a7a6c30c
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: hello
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-linux","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":9100,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"linux"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-linux
+    namespace: lite
+    resourceVersion: "1110"
+    uid: 96949055-beb6-4ac3-b8d8-6847f264f5c4
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 9100
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: linux
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-logs","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":2020,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"logs"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-logs
+    namespace: lite
+    resourceVersion: "1141"
+    uid: 8fd6f9f5-84ba-44d4-8d9e-d0dc3ea6af78
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 2020
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: logs
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-mq","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":15692,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"mq"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-mq
+    namespace: lite
+    resourceVersion: "1148"
+    uid: 6a2510d9-3ad0-41f3-8258-9b3fcbab99af
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 15692
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: mq
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-notifications","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":8085,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"notifications"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T12:59:08Z"
+    generation: 1
+    name: observe-notifications
+    namespace: lite
+    resourceVersion: "11248"
+    uid: b323e2b9-3795-4e2c-8cc5-dc26a037aa6d
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 8085
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: notifications
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-primary","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":9187,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"primary"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:14Z"
+    generation: 1
+    name: observe-primary
+    namespace: lite
+    resourceVersion: "1033"
+    uid: 20d3619e-9f36-4098-b476-481bd7813e3d
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 9187
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: primary
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-standby","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":9187,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"standby"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:14Z"
+    generation: 1
+    name: observe-standby
+    namespace: lite
+    resourceVersion: "1042"
+    uid: 5ef87f28-6a1e-4767-af84-8cafffb0a05a
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 9187
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: standby
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-waf","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":9120,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"edge"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-20T12:59:09Z"
+    generation: 1
+    name: observe-waf
+    namespace: lite
+    resourceVersion: "11314"
+    uid: 15c40d6b-128d-4e8a-ba7e-91531aa9c420
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 9120
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: edge
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-web","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":9113,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"web"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-web
+    namespace: lite
+    resourceVersion: "1085"
+    uid: 801402ad-0173-4105-9fc6-ab1c60b2ba25
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 9113
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: web
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"observe-worker","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"prom"}}}],"ports":[{"port":8001,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"worker"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:46:15Z"
+    generation: 1
+    name: observe-worker
+    namespace: lite
+    resourceVersion: "1070"
+    uid: 7d2dab70-2821-4dff-bb5f-a0676ad0fc10
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: prom
+      ports:
+      - port: 8001
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: worker
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-alertmanager","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8085,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"notifications"}}}]}],"podSelector":{"matchLabels":{"app":"alertmanager"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-alertmanager
+    namespace: lite
+    resourceVersion: "11340"
+    uid: d8c5caff-4c4c-456b-b2f5-a294d3008da9
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8085
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: notifications
+    podSelector:
+      matchLabels:
+        app: alertmanager
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-api1","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"primary"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"standby"}}}]},{"ports":[{"port":6379,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"cache"}}}]},{"ports":[{"port":5672,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"mq"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"market"}}}]}],"podSelector":{"matchLabels":{"app":"api1"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-api1
+    namespace: lite
+    resourceVersion: "11326"
+    uid: 0377bda3-33a1-444a-b694-c0ff71f75401
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: primary
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: standby
+    - ports:
+      - port: 6379
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: cache
+    - ports:
+      - port: 5672
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: mq
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: market
+    podSelector:
+      matchLabels:
+        app: api1
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-api2","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"primary"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"standby"}}}]},{"ports":[{"port":6379,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"cache"}}}]},{"ports":[{"port":5672,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"mq"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"market"}}}]}],"podSelector":{"matchLabels":{"app":"api2"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-api2
+    namespace: lite
+    resourceVersion: "11327"
+    uid: 1cf644c8-a5d7-46a1-9899-ae0cbf475995
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: primary
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: standby
+    - ports:
+      - port: 6379
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: cache
+    - ports:
+      - port: 5672
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: mq
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: market
+    podSelector:
+      matchLabels:
+        app: api2
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-balance","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8000,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"api1"}}}]},{"ports":[{"port":8000,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"api2"}}}]}],"podSelector":{"matchLabels":{"app":"balance"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-balance
+    namespace: lite
+    resourceVersion: "11337"
+    uid: 592c15d3-56b0-4293-892b-5e63abbf3a70
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8000
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: api1
+    - ports:
+      - port: 8000
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: api2
+    podSelector:
+      matchLabels:
+        app: balance
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-edge","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"web"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"balance"}}}]}],"podSelector":{"matchLabels":{"app":"edge"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-edge
+    namespace: lite
+    resourceVersion: "11335"
+    uid: fccffd23-4cc8-412b-a9da-5f7b93e9176e
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: web
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: balance
+    podSelector:
+      matchLabels:
+        app: edge
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-grafana","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":9090,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"prom"}}}]}],"podSelector":{"matchLabels":{"app":"grafana"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-grafana
+    namespace: lite
+    resourceVersion: "11338"
+    uid: a6dc8627-c95f-4eee-aeaa-4c2fb1ffd507
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 9090
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: prom
+    podSelector:
+      matchLabels:
+        app: grafana
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-load","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"balance"}}}]}],"podSelector":{"matchLabels":{"app":"load"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-load
+    namespace: lite
+    resourceVersion: "11336"
+    uid: cddcd744-8be5-439a-846c-20ee2f6efc8a
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: balance
+    podSelector:
+      matchLabels:
+        app: load
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-logs","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":9448,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"192.168.65.254/32"}}]}],"podSelector":{"matchLabels":{"app":"logs"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-logs
+    namespace: lite
+    resourceVersion: "11342"
+    uid: 3fea4081-a717-48bf-ba46-af5e22506c48
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 9448
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 192.168.65.254/32
+    podSelector:
+      matchLabels:
+        app: logs
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-market","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":443,"protocol":"TCP"}],"to":[{"ipBlock":{"cidr":"0.0.0.0/0","except":["0.0.0.0/8","10.0.0.0/8","100.64.0.0/10","127.0.0.0/8","169.254.0.0/16","172.16.0.0/12","192.168.0.0/16","224.0.0.0/4","240.0.0.0/4"]}}]}],"podSelector":{"matchLabels":{"app":"market"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-market
+    namespace: lite
+    resourceVersion: "11341"
+    uid: 18fca2e3-8b29-4eaa-b773-213af4a5e499
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 443
+        protocol: TCP
+      to:
+      - ipBlock:
+          cidr: 0.0.0.0/0
+          except:
+          - 0.0.0.0/8
+          - 10.0.0.0/8
+          - 100.64.0.0/10
+          - 127.0.0.0/8
+          - 169.254.0.0/16
+          - 172.16.0.0/12
+          - 192.168.0.0/16
+          - 224.0.0.0/4
+          - 240.0.0.0/4
+    podSelector:
+      matchLabels:
+        app: market
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-mq","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":4369,"protocol":"TCP"},{"port":25672,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"mq"}}}]}],"podSelector":{"matchLabels":{"app":"mq"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-mq
+    namespace: lite
+    resourceVersion: "11334"
+    uid: 57cef847-8dc5-40db-95c5-3492e84476eb
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 4369
+        protocol: TCP
+      - port: 25672
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: mq
+    podSelector:
+      matchLabels:
+        app: mq
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-primary","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"primary"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"standby"}}}]}],"podSelector":{"matchLabels":{"app":"primary"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-primary
+    namespace: lite
+    resourceVersion: "11333"
+    uid: 9ac26356-97b8-4f8d-b70b-1d53eea9e16c
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: primary
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: standby
+    podSelector:
+      matchLabels:
+        app: primary
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-prom","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":9093,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"alertmanager"}}}]},{"ports":[{"port":8085,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"notifications"}}}]},{"ports":[{"port":9187,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"primary"}}}]},{"ports":[{"port":9187,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"standby"}}}]},{"ports":[{"port":9121,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"cache"}}}]},{"ports":[{"port":8000,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"api1"}}}]},{"ports":[{"port":8000,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"api2"}}}]},{"ports":[{"port":8001,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"worker"}}}]},{"ports":[{"port":9113,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"edge"}}}]},{"ports":[{"port":9113,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"web"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"hello"}}}]},{"ports":[{"port":8404,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"balance"}}}]},{"ports":[{"port":9100,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"linux"}}}]},{"ports":[{"port":3000,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"grafana"}}}]},{"ports":[{"port":2020,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"logs"}}}]},{"ports":[{"port":15692,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"mq"}}}]},{"ports":[{"port":9120,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"edge"}}}]}],"podSelector":{"matchLabels":{"app":"prom"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-prom
+    namespace: lite
+    resourceVersion: "11339"
+    uid: 8a071457-2b03-4f92-b980-8f4df557ac2e
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 9093
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: alertmanager
+    - ports:
+      - port: 8085
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: notifications
+    - ports:
+      - port: 9187
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: primary
+    - ports:
+      - port: 9187
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: standby
+    - ports:
+      - port: 9121
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: cache
+    - ports:
+      - port: 8000
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: api1
+    - ports:
+      - port: 8000
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: api2
+    - ports:
+      - port: 8001
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: worker
+    - ports:
+      - port: 9113
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: edge
+    - ports:
+      - port: 9113
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: web
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: hello
+    - ports:
+      - port: 8404
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: balance
+    - ports:
+      - port: 9100
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: linux
+    - ports:
+      - port: 3000
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: grafana
+    - ports:
+      - port: 2020
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: logs
+    - ports:
+      - port: 15692
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: mq
+    - ports:
+      - port: 9120
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: edge
+    podSelector:
+      matchLabels:
+        app: prom
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-standby","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"primary"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"standby"}}}]}],"podSelector":{"matchLabels":{"app":"standby"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-standby
+    namespace: lite
+    resourceVersion: "11332"
+    uid: 0ef06a57-c4b3-4432-bedf-7a02ceb191c8
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: primary
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: standby
+    podSelector:
+      matchLabels:
+        app: standby
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"out-worker","namespace":"lite"},"spec":{"egress":[{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}},"podSelector":{"matchLabels":{"k8s-app":"kube-dns"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"primary"}}}]},{"ports":[{"port":5432,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"standby"}}}]},{"ports":[{"port":5672,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"app":"mq"}}}]}],"podSelector":{"matchLabels":{"app":"worker"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-12-20T12:59:10Z"
+    generation: 1
+    name: out-worker
+    namespace: lite
+    resourceVersion: "11330"
+    uid: 35217e15-0c0e-4fc1-ad09-f6ce11d4398c
+  spec:
+    egress:
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+        podSelector:
+          matchLabels:
+            k8s-app: kube-dns
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: primary
+    - ports:
+      - port: 5432
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: standby
+    - ports:
+      - port: 5672
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            app: mq
+    podSelector:
+      matchLabels:
+        app: worker
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"static","namespace":"lite"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"edge"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"web"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-12-13T14:43:41Z"
+    generation: 1
+    name: static
+    namespace: lite
+    resourceVersion: "614"
+    uid: e4e992b6-a6e8-46ae-8eed-498f7ff22005
+  spec:
+    ingress:
+    - from:
+      - podSelector:
+          matchLabels:
+            app: edge
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app: web
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

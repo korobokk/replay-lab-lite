@@ -1,0 +1,28 @@
+2026-12-20T13:06:19+00:00 TLS current OK; CRL rejects previous site and receiver certificates (23)
+2026-12-20T13:06:19+00:00 PASS tls
+2026-12-20T13:06:19+00:00 FAIL analytics AssertionError
+2026-12-20T13:06:39+00:00 Real CSV produced 40
+2026-12-20T13:06:39+00:00 PASS trade
+2026-12-20T13:06:39+00:00 elastic indexed publication and completion, job 40
+2026-12-20T13:06:39+00:00 FAIL trace HTTPStatusError
+2026-12-20T13:06:41+00:00 PASS rules
+2026-12-20T13:06:42+00:00 Edge isolated rate test ['200', '200', '200', '200', '200', '200', '200', '200', '200', '200', '429', '429', '429', '429']
+2026-12-20T13:06:52+00:00 WAF warning delivered
+2026-12-20T13:06:52+00:00 Local outage: both API deployments scaled to zero
+2026-12-20T13:07:32+00:00 Backend alert delivered
+2026-12-20T13:07:34+00:00 API deployments restored
+2026-12-20T13:07:35+00:00 Free active; web bootstrap 200 Kibana data view replay-events; Graylog API OK
+2026-12-20T13:07:35+00:00 PASS analytics
+2026-12-20T13:07:35+00:00 elastic indexed publication and completion, job 40
+2026-12-20T13:07:35+00:00 graylog indexed publication and completion, job 40
+2026-12-20T13:07:36+00:00 splunk indexed publication and completion, job 40
+2026-12-20T13:07:36+00:00 same two event IDs in all three systems
+2026-12-20T13:07:36+00:00 PASS trace
+2026-12-20T13:07:42+00:00 Backend alert resolved
+2026-12-20T13:08:47+00:00 WAF warning resolved
+2026-12-20T13:08:47+00:00 PASS alerts
+2026-12-20T13:08:48+00:00 Egress: hello -> edge 8443 denied 111
+2026-12-20T13:08:50+00:00 PASS network
+2026-12-20T13:08:50+00:00 Grafana panels 16 empty []
+2026-12-20T13:08:50+00:00 Prometheus 20 targets up after recovery
+2026-12-20T13:08:50+00:00 PASS panels

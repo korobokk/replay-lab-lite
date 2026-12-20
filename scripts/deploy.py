@@ -1,16 +1,14 @@
 """Generate and apply the isolated k3d lab. Never use the user's default kubeconfig."""
 
 import argparse
-import datetime as dt
 import ipaddress
 import json
 from pathlib import Path
 import secrets
 import subprocess as sp
 import yaml
-from cryptography import x509
-from cryptography.hazmat.primitives import hashes, serialization as ser
-from cryptography.hazmat.primitives.asymmetric import rsa
+import networks
+import pki
 
 root = Path(__file__).resolve().parents[1]
 private = root / ".local"
@@ -36,36 +34,7 @@ if opt.demo:
     config["market"] = "demo"
 
 
-def cert():
-    """A fresh local trust anchor for this lab only; do not install it globally."""
-    if (private / "tls.crt").exists() and not opt.rotate:
-        return
-    key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
-    name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME, "localhost")])
-    now = dt.datetime.now(dt.timezone.utc)
-    names = [
-        x509.DNSName("localhost"),
-        x509.DNSName(config["log_host"]),
-        x509.IPAddress(ipaddress.ip_address("127.0.0.1")),
-    ]
-    crt = (
-        x509.CertificateBuilder()
-        .subject_name(name)
-        .issuer_name(name)
-        .public_key(key.public_key())
-        .serial_number(x509.random_serial_number())
-        .not_valid_before(now - dt.timedelta(minutes=1))
-        .not_valid_after(now + dt.timedelta(days=90))
-        .add_extension(x509.SubjectAlternativeName(names), False)
-        .sign(key, hashes.SHA256())
-    )
-    (private / "tls.key").write_bytes(
-        key.private_bytes(ser.Encoding.PEM, ser.PrivateFormat.PKCS8, ser.NoEncryption())
-    )
-    (private / "tls.crt").write_bytes(crt.public_bytes(ser.Encoding.PEM))
-
-
-cert()
+pki.issue(config["log_host"], opt.rotate)
 sec = private / "credentials.json"
 if not sec.exists():
     sec.write_text(
@@ -212,6 +181,9 @@ policy("balance", "balance", ["edge", "load"], [8080])
 for a in clients[:2]:
     policy(a, a, ["balance"], [8000])
 policy("dashboard", "prom", ["grafana"], [9090])
+policy("market", "market", clients[:2], [8080])
+policy("alerts", "alertmanager", ["prom"], [9093])
+policy("notify", "notifications", ["alertmanager"], [8085])
 settings("pg-files", "replication.sh")
 settings("pg-start", "pg.sh")
 
@@ -338,6 +310,7 @@ for name in clients:
         )
     else:
         env.update(
+            MARKET_URL="http://market:8080",
             PUBLIC_ORIGIN=config["origin"],
             ADMIN_EMAIL=config["admin_email"],
             MARKET=config["market"],
@@ -359,6 +332,35 @@ for name in clients:
             ),
         )
 pod("hello", 8080, container("hello", api, command=["python", "hello.py"]))
+settings("market-config", **{"default.conf": (infra / "market.conf").read_text()})
+pod(
+    "market",
+    8080,
+    container("market", "nginx:alpine", mounts={"conf": "/etc/nginx/conf.d"}),
+    vol={"conf": "market-config"},
+)
+pod(
+    "notifications",
+    8085,
+    container("notifications", api, command=["python", "notifications.py"]),
+)
+settings("alertmanager", "alertmanager.yml")
+pod(
+    "alertmanager",
+    9093,
+    container(
+        "alertmanager",
+        "prom/alertmanager:v0.28.1",
+        mounts={"cfg": "/etc/alertmanager"},
+        args=[
+            "--config.file=/etc/alertmanager/alertmanager.yml",
+            "--cluster.listen-address=",
+            "--storage.path=/alertmanager",
+            "--data.retention=24h",
+        ],
+    ),
+    vol={"cfg": "alertmanager"},
+)
 settings("balancer", "haproxy.cfg")
 pod(
     "balance",
@@ -386,7 +388,11 @@ settings("gateway", "edge.conf", "rate.js", "waf.conf", **{"acl.conf": acl})
 add(
     "Secret",
     "tls",
-    stringData={p: (private / p).read_text() for p in ["tls.crt", "tls.key"]},
+    stringData={
+        f"tls.{ext}": (pki.directory / f"edge.{ext}").read_text()
+        for ext in ("crt", "key")
+    }
+    | {"ca.crt": (pki.directory / "ca.crt").read_text()},
 )
 pod(
     "edge",
@@ -406,6 +412,7 @@ pod(
 )
 
 targets = dict(
+    notifications=8085,
     primary=9187,
     standby=9187,
     cache=9121,
@@ -436,6 +443,12 @@ for name, port in targets.items():
         )
     )
 policy("observe-mq", "mq", ["prom"], [15692])
+policy("observe-waf", "edge", ["prom"], [9120])
+service("observe-waf", 9120, "edge")
+scrape += [
+    dict(job_name="waf", static_configs=[dict(targets=["observe-waf:9120"])]),
+    dict(job_name="alertmanager", static_configs=[dict(targets=["alertmanager:9093"])]),
+]
 scrape.append(
     dict(
         job_name="mq",
@@ -455,9 +468,19 @@ pod(
 )
 settings(
     "prometheus",
+    "alerts.yml",
     **{
         "prometheus.yml": yaml.safe_dump(
-            {"global": {"scrape_interval": "10s"}, "scrape_configs": scrape}
+            {
+                "global": {"scrape_interval": "5s", "evaluation_interval": "5s"},
+                "rule_files": ["/etc/prometheus/alerts.yml"],
+                "alerting": {
+                    "alertmanagers": [
+                        {"static_configs": [{"targets": ["alertmanager:9093"]}]}
+                    ]
+                },
+                "scrape_configs": scrape,
+            }
         )
     },
 )
@@ -516,6 +539,16 @@ panels = [
     ("Память Redis", "redis_memory_used_bytes"),
     ("Соединения с БД", "pg_stat_database_numbackends"),
     ("Очередь", "rabbitmq_queue_messages"),
+    ("HTTP запросы в секунду", 'rate(lab_edge_total{kind="requests"}[1m])'),
+    ("Время ответа API, с", "haproxy_server_response_time_average_seconds"),
+    ("Ошибки HTTP за 2 мин", 'increase(lab_edge_total{kind=~"4xx|5xx"}[2m])'),
+    (
+        "Блокировки WAF за 2 мин",
+        'increase(lab_edge_total{kind=~"method|limited|type"}[2m])',
+    ),
+    ("Задержка репликации, с", "pg_replication_lag_seconds"),
+    ("Доставка уведомлений", "replay_notifications_total"),
+    ("Активные правила", 'ALERTS{alertstate="firing"}'),
 ]
 settings(
     "dash",
@@ -561,7 +594,7 @@ settings(
     "logs",
     **{
         "fluent-bit.conf": (infra / "fluent-bit.conf").read_text(),
-        "ca.crt": (private / "tls.crt").read_text(),
+        "ca.crt": (pki.directory / "ca.crt").read_text(),
     },
 )
 pod(
@@ -577,6 +610,7 @@ pod(
     ),
     vol=dict(cfg="logs", journal=dict(hostPath=dict(path="/var/log/pods"))),
 )
+networks.outbound(add, resources, config)
 apply()
 sp.run(
     k
@@ -587,6 +621,11 @@ sp.run(
         "deployment/logs",
         "deployment/web",
         "deployment/balance",
+        "deployment/prom",
+        "deployment/grafana",
+        "deployment/market",
+        "deployment/notifications",
+        "deployment/alertmanager",
     ],
     check=True,
 )

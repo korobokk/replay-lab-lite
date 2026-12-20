@@ -1,0 +1,40 @@
+digraph overview {
+graph[bgcolor="#FFFFFF",fontname="Arial Bold",fontsize=25,fontcolor="#102D69",labelloc=t,labeljust=l,nodesep=.42,ranksep=.68,pad=.32,splines=polyline,margin=0,color="#BACDE3",penwidth=1.5,style=rounded,dpi=156]
+node[shape=box,fontname="Arial",fontcolor="#102D69",fontsize=16,penwidth=1.55,margin="0.22,0.15",style="rounded,filled",fillcolor="#EFF4FC",color="#A5BFDD"]
+edge[fontname="Arial",fontsize=13,fontcolor="#334D76",penwidth=1.6,color="#34578E",arrowsize=.78]
+label="01   Архитектура Replay Lab Lite"
+rankdir=LR
+browser[label="Браузер\nHTTPS и WSS"]
+subgraph cluster_k {
+margin=20
+fontsize=17
+label="Kubernetes   /   k3s в Docker   /   пространство lite"
+"edge"[label="Nginx\nWAF и ACL",fillcolor="#122E69",fontcolor=white]
+web[label="Веб-клиент\nReact и Nginx"]
+ha[label="HAProxy\nroundrobin"]
+api[label="FastAPI\napi1 и api2",fillcolor="#122E69",fontcolor=white]
+pg[label="PostgreSQL\nОсновной и реплика",fillcolor="#D8F3EE"]
+cache[label="Redis\nМинутные свечи",fillcolor="#D8F3EE"]
+mq[label="RabbitMQ\n3 узла",fillcolor="#D8F3EE"]
+worker[label="Обработчик CSV"]
+market[label="Шлюз котировок\nmarket"]
+"edge"->web[label="8080"]
+"edge"->ha[label="8080"]
+ha->api[label="8000"]
+api->cache[label="6379"]
+api->pg[label="5432"]
+api->market[label="8080"]
+api->mq[label="5672"]
+mq->worker[label="задание"]
+worker->pg[label="файл CSV"]
+logs[label="Fluent Bit\nЖурналы подов"]
+prom[label="Prometheus\n20 целей"]
+graf[label="Grafana\n16 панелей"]
+graf->prom[label="9090"]
+}
+bybit[label="Bybit API"]
+pc[label="Приёмник вне k3s\nSplunk, ELK, Graylog"]
+browser->"edge"[label="8443"]
+market->bybit[label="HTTPS"]
+logs->pc[label="HTTPS 9448"]
+}

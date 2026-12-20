@@ -20,6 +20,7 @@ else:
 
     cache = redis.Redis.from_url(os.environ["REDIS_URL"], socket_timeout=3)
 DEMO = os.getenv("MARKET", "bybit") == "demo"
+ENDPOINT = os.getenv("MARKET_URL", "https://api.bybit.com")
 BASE = {"BTCUSDT": 64000, "ETHUSDT": 3200, "SOLUSDT": 150, "XRPUSDT": 0.6}
 BLOCK = 720
 hits = Counter("replay_cache", "Half day blocks", ["outcome"])
@@ -35,7 +36,7 @@ def request(route, **params):
         time.sleep(delay)
         try:
             resp = client.get(
-                "https://api.bybit.com/v5/market/" + route,
+                ENDPOINT + "/v5/market/" + route,
                 params=dict(category="linear", **params),
                 timeout=12,
             )

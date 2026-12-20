@@ -85,6 +85,7 @@ def publish():
                             properties=pika.BasicProperties(delivery_mode=2),
                             mandatory=True,
                         )
+                        print("csv published", row["id"], flush=True)
                         c.execute(
                             "UPDATE export_jobs SET sent_at=now() WHERE id=%s",
                             (row["id"],),
@@ -109,7 +110,8 @@ def consume(ch, method, props, body):
                 (data, job["id"]),
             )
             exports.inc()
-            print("csv complete", job["id"])
+    if job:
+        print("csv complete", job["id"], flush=True)
     ch.basic_ack(method.delivery_tag)
 
 

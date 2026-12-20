@@ -1,0 +1,8 @@
+2026-12-20T13:06:41+00:00 WAF method and type [403, 415]
+2026-12-20T13:08:48+00:00 hello -> pg blocked; api1 -> pg allowed
+2026-12-20T13:08:49+00:00 removed api1 permission: connection failed while api2 still works
+2026-12-20T13:08:49+00:00 rule restored; api1 -> pg allowed
+2026-12-20T13:08:49+00:00 TLS IP ACL from 127.0.0.1 and 127.0.0.2 ['200', '403']
+2026-12-20T13:08:49+00:00 Grafana {'database': 'ok', 'version': '12.1.1', 'commit': 'df5de8219b41d1e639e003bf5f3a85913761d167'}
+2026-12-20T13:08:50+00:00 hello: {"message":"hello-world"}
+2026-12-20T13:08:50+00:00 collector: sources ['alertmanager', 'api1', 'api2', 'balance', 'cache', 'edge', 'grafana', 'hello', 'linux', 'load', 'market', 'mq', 'notifications', 'primary', 'prom', 'standby', 'web', 'worker'] events 27717

@@ -1,0 +1,26 @@
+digraph replay {
+graph[bgcolor="#FFFFFF",fontname="Arial Bold",fontsize=25,fontcolor="#102D69",labelloc=t,labeljust=l,nodesep=.42,ranksep=.68,pad=.32,splines=polyline,margin=0,color="#BACDE3",penwidth=1.5,style=rounded,dpi=156]
+node[shape=box,fontname="Arial",fontcolor="#102D69",fontsize=16,penwidth=1.55,margin="0.22,0.15",style="rounded,filled",fillcolor="#EFF4FC",color="#A5BFDD"]
+edge[fontname="Arial",fontsize=13,fontcolor="#334D76",penwidth=1.6,color="#34578E",arrowsize=.78]
+label="02   Как сервер открывает свечи"
+rankdir=TB
+client[label="График в браузере\nШаг 1, 5, 15, 60 или 240 минут"]
+api[label="FastAPI\nПроверка владельца и версии сессии",fillcolor="#122E69",fontcolor=white]
+read[label="Модуль market.py и Redis\nБлоки по 720 минут, срок хранения 1 час"]
+fetch[label="Шлюз market и Bybit\nЗагрузка пропущенных блоков"]
+engine[label="Торговый движок\nПроверка заявок, стопов и целей по минутам",fillcolor="#D8F3EE"]
+pg[label="PostgreSQL\nКурсор, баланс, позиции и закрытые сделки"]
+out[label="Ответ браузеру\nТолько открытый участок истории"]
+warm[label="Фоновая подгрузка\nДо 24 часов от начала текущего блока"]
+client->api[label="WebSocket"]
+api->read[label="запрос данных"]
+read->fetch[label="промах",dir=both]
+fetch->read[style=invis]
+read->engine[label="только минуты шага"]
+engine->pg[label="транзакция"]
+pg->out[label="после сохранения"]
+pg->warm[label="новое окно"]
+warm->read[style=dashed,label="запас на сервере",constraint=false]
+{rank=same;read;fetch}
+{rank=same;pg;warm}
+}

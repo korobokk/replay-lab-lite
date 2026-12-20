@@ -1,0 +1,21 @@
+NAME                            READY   STATUS    RESTARTS   AGE     IP            NODE                NOMINATED NODE   READINESS GATES
+alertmanager-99f777b6d-5s75v    1/1     Running   0          5m36s   10.42.0.125   k3d-lite-server-0   <none>           <none>
+api1-7b878b9f55-6hxrs           1/1     Running   0          77s     10.42.0.127   k3d-lite-server-0   <none>           <none>
+api2-7545f9f-gxr88              1/1     Running   0          77s     10.42.0.126   k3d-lite-server-0   <none>           <none>
+balance-6d5f846479-9pb7x        1/1     Running   0          5m37s   10.42.0.120   k3d-lite-server-0   <none>           <none>
+cache-5c5847bc74-jcckb          2/2     Running   0          2d      10.42.0.80    k3d-lite-server-0   <none>           <none>
+edge-5d58b75fc8-xn9pm           2/2     Running   0          5m38s   10.42.0.117   k3d-lite-server-0   <none>           <none>
+grafana-5587bc4f86-sx9f4        1/1     Running   0          5m37s   10.42.0.122   k3d-lite-server-0   <none>           <none>
+hello-7c8c8754d6-zjttn          1/1     Running   0          9m37s   10.42.0.114   k3d-lite-server-0   <none>           <none>
+linux-696c85976-qcs28           1/1     Running   0          2d      10.42.0.93    k3d-lite-server-0   <none>           <none>
+logs-7586dbb445-l8l4c           1/1     Running   0          5m38s   10.42.0.119   k3d-lite-server-0   <none>           <none>
+market-6f6fdd7668-k8bnc         1/1     Running   0          5m37s   10.42.0.124   k3d-lite-server-0   <none>           <none>
+mq-0                            1/1     Running   0          2d      10.42.0.84    k3d-lite-server-0   <none>           <none>
+mq-1                            1/1     Running   0          2d      10.42.0.90    k3d-lite-server-0   <none>           <none>
+mq-2                            1/1     Running   0          2d      10.42.0.85    k3d-lite-server-0   <none>           <none>
+notifications-8454855c7-hs9df   1/1     Running   0          5m36s   10.42.0.123   k3d-lite-server-0   <none>           <none>
+primary-0                       2/2     Running   0          2d      10.42.0.87    k3d-lite-server-0   <none>           <none>
+prom-6d5bd7d94d-ws662           1/1     Running   0          5m37s   10.42.0.121   k3d-lite-server-0   <none>           <none>
+standby-0                       2/2     Running   0          2d      10.42.0.95    k3d-lite-server-0   <none>           <none>
+web-55b4d647df-lbrvr            2/2     Running   0          5m38s   10.42.0.118   k3d-lite-server-0   <none>           <none>
+worker-654bd9dbb-qqrxk          1/1     Running   0          9m37s   10.42.0.113   k3d-lite-server-0   <none>           <none>

@@ -26,6 +26,12 @@ pnpm --dir frontend build
 docker build --provenance=false -f backend/Dockerfile -t lite-api:1 .
 docker build --provenance=false -f frontend/Dockerfile -t lite-web:1 .
 .tools/k3d image import -c lite lite-api:1 lite-web:1
+$knownImages = docker exec k3d-lite-server-0 crictl images -o json | ConvertFrom-Json
+foreach ($tag in 'docker.io/prom/alertmanager:v0.28.1','docker.io/library/nginx:alpine') {
+    if ($tag -notin $knownImages.images.repoTags) {
+        docker exec k3d-lite-server-0 crictl pull $tag
+    }
+}
 .venv/Scripts/python scripts/deploy.py --base
 kubectl @kc rollout status statefulset/mq --timeout=240s
 kubectl @kc rollout status statefulset/primary --timeout=180s
@@ -34,7 +40,7 @@ if ($Demo) { $flags+='--demo' }
 if ($Rotate) { $flags+='--rotate' }
 .venv/Scripts/python scripts/deploy.py @flags
 kubectl @kc rollout restart deployment/api1 deployment/api2 deployment/worker deployment/hello
-foreach($name in 'api1','api2','web','balance','worker','edge') {
+foreach($name in 'api1','api2','web','balance','worker','edge','market','prom','grafana','logs','alertmanager','notifications') {
  kubectl @kc rollout status deployment/$name --timeout=150s
 }
 Write-Host 'https://localhost:8443 · Run monitor/receiver.py on the analysis PC'

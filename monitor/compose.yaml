@@ -1,0 +1,127 @@
+name: replay-analysis
+x-bounded: &bounded
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "2"}
+  restart: "no"
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  elastic:
+    <<: *bounded
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.13
+    mem_limit: 1500m
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      xpack.security.http.ssl.enabled: "false"
+      xpack.ml.enabled: "false"
+      xpack.monitoring.collection.enabled: "false"
+      ingest.geoip.downloader.enabled: "false"
+      node.store.allow_mmap: "false"
+      ES_JAVA_OPTS: "-Xms600m -Xmx600m -XX:ActiveProcessorCount=2"
+      ELASTIC_PASSWORD: ${ES_PASS:?}
+    volumes: [esdata:/usr/share/elasticsearch/data]
+    ports: ["127.0.0.1:19200:9200"]
+    networks: [elastic]
+  kibana:
+    <<: *bounded
+    image: docker.elastic.co/kibana/kibana:8.19.13
+    mem_limit: 1350m
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elastic:9200"]'
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ${KIBANA_PASS:?}
+      SERVER_PUBLICBASEURL: http://127.0.0.1:15601
+      NODE_OPTIONS: "--max-old-space-size=780"
+      TELEMETRY_ENABLED: "false"
+      XPACK_SECURITY_ENCRYPTIONKEY: ${KIBANA_KEY:?}
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: ${SAVED_KEY:?}
+      XPACK_REPORTING_ENCRYPTIONKEY: ${REPORT_KEY:?}
+    networks: [elastic]
+    ports: ["127.0.0.1:15601:5601"]
+  mongo:
+    <<: *bounded
+    image: mongo:7.0
+    mem_limit: 550m
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all", "--quiet"]
+    networks: [graydata]
+    volumes: [mongodb:/data/db, mongocfg:/data/configdb]
+  opensearch:
+    <<: *bounded
+    image: opensearchproject/opensearch:2.19.4
+    mem_limit: 1680m
+    environment:
+      discovery.type: single-node
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI: "true"
+      node.store.allow_mmap: "false"
+      OPENSEARCH_JAVA_OPTS: "-Xms640m -Xmx640m -XX:ActiveProcessorCount=2"
+    networks: [graydata]
+    volumes: [osdata:/usr/share/opensearch/data]
+  graylog:
+    <<: *bounded
+    image: graylog/graylog:6.3
+    mem_limit: 1490m
+    environment:
+      GRAYLOG_PASSWORD_SECRET: ${GRAY_KEY:?}
+      GRAYLOG_ROOT_PASSWORD_SHA2: ${GRAY_HASH:?}
+      GRAYLOG_HTTP_BIND_ADDRESS: 0.0.0.0:9000
+      GRAYLOG_HTTP_EXTERNAL_URI: http://127.0.0.1:19000/
+      GRAYLOG_ELASTICSEARCH_HOSTS: http://opensearch:9200
+      GRAYLOG_MONGODB_URI: mongodb://mongo:27017/graylog
+      GRAYLOG_REPORT_DISABLE_SANDBOX: "false"
+      GRAYLOG_TELEMETRY_ENABLED: "false"
+      GRAYLOG_MESSAGE_JOURNAL_MAX_SIZE: "512mb"
+      GRAYLOG_SERVER_JAVA_OPTS: "-Xms640m -Xmx640m -XX:ActiveProcessorCount=2 -XX:+UseG1GC -Dlog4j2.formatMsgNoLookups=true"
+    ports: ["127.0.0.1:19000:9000"]
+    networks: [graydata, ingest]
+    volumes: [graydata:/usr/share/graylog/data]
+  logstash:
+    <<: *bounded
+    image: docker.elastic.co/logstash/logstash:8.19.13
+    mem_limit: 1300m
+    environment:
+      LS_JAVA_OPTS: "-Xms512m -Xmx512m -XX:ActiveProcessorCount=2"
+      PIPELINE_WORKERS: "1"
+      XPACK_MONITORING_ENABLED: "false"
+      ES_LOG_PASS: ${ES_LOG_PASS:?}
+    networks: [elastic, ingest]
+    volumes:
+      - ../.local/feed:/feed:ro
+      - ./replay.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - lsdata:/usr/share/logstash/data
+  splunk:
+    image: splunk/splunk:10.2.1
+    mem_limit: 2400m
+    cpus: 2
+    environment:
+      SPLUNK_START_ARGS: ${SPLUNK_START_ARGS:?Accept Splunk terms before starting}
+      SPLUNK_GENERAL_TERMS: ${SPLUNK_GENERAL_TERMS:?}
+      SPLUNK_PASSWORD: ${SPLUNK_PASS:?}
+      SPLUNK_LICENSE_URI: Free
+      SPLUNK_ROLE: splunk_standalone
+    networks: [splunk]
+    ports: ["127.0.0.1:18000:8000"]
+    volumes:
+      - ../.local/feed:/feed:ro
+      - splunketc:/opt/splunk/etc
+      - splunkvar:/opt/splunk/var
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "2"}
+networks:
+  elastic: {}
+  ingest: {}
+  graydata: {internal: true}
+  splunk: {}
+volumes:
+  esdata:
+  osdata:
+  graydata:
+  mongodb:
+  mongocfg:
+  lsdata:
+  splunketc:
+  splunkvar:

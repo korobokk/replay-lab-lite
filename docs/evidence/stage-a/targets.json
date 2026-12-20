@@ -1,0 +1,22 @@
+{
+  "http://alertmanager:9093/metrics": "up",
+  "http://observe-api1:8000/metrics": "up",
+  "http://observe-api2:8000/metrics": "up",
+  "http://observe-balance:8404/metrics": "up",
+  "http://observe-cache:9121/metrics": "up",
+  "http://observe-edge:9113/metrics": "up",
+  "http://observe-grafana:3000/metrics": "up",
+  "http://observe-hello:8080/metrics": "up",
+  "http://observe-linux:9100/metrics": "up",
+  "http://observe-logs:2020/api/v1/metrics/prometheus": "up",
+  "http://mq-0.mq:15692/metrics": "up",
+  "http://mq-1.mq:15692/metrics": "up",
+  "http://mq-2.mq:15692/metrics": "up",
+  "http://observe-notifications:8085/metrics": "up",
+  "http://observe-primary:9187/metrics": "up",
+  "http://localhost:9090/metrics": "up",
+  "http://observe-standby:9187/metrics": "up",
+  "http://observe-waf:9120/metrics": "up",
+  "http://observe-web:9113/metrics": "up",
+  "http://observe-worker:8001/metrics": "up"
+}

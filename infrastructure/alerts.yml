@@ -1,0 +1,14 @@
+groups:
+  - name: replay
+    rules:
+      - alert: BackendUnavailable
+        expr: sum(up{job=~"api1|api2"}) == 0
+        for: 30s
+        labels: {severity: alert}
+        annotations:
+          summary: Both Replay Lab backends have been unreachable for 30 seconds.
+      - alert: WAFBlocksBurst
+        expr: sum(increase(lab_edge_total{kind=~"method|type|limited"}[2m])) >= 3
+        labels: {severity: warning}
+        annotations:
+          summary: At least three edge blocks in two minutes.

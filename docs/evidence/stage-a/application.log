@@ -1,0 +1,6 @@
+2026-12-20T13:06:29+00:00 registered two accounts; RBAC and ownership enforced; pairs 842 history 1440
+2026-12-20T13:06:31+00:00 second active allowed, third rejected, empty deleted, resume same candles
+2026-12-20T13:06:32+00:00 5+5 slots, journal empty before close, 3 x 240 one-minute bars
+2026-12-20T13:06:33+00:00 switch: 5 settled at 63395.7 pending excluded
+2026-12-20T13:06:35+00:00 immutable CSV before finish: 5 relative; after finish: 6 UTC; closed commands rejected
+2026-12-20T13:06:39+00:00 admin disabled test user and revoked session

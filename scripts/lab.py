@@ -1,6 +1,7 @@
 """Acceptance utilities restricted to the locally created cluster."""
 
 import json
+import ipaddress
 import re
 import subprocess as sp
 import time
@@ -189,6 +190,7 @@ def firewall():
     save("firewall.yaml", run("get", "networkpolicy", "-o", "yaml"))
     server = pg()
     rule = "db-" + server
+    address = str(ipaddress.ip_address(get("svc", "pg")["spec"]["clusterIP"]))
 
     def probe(name):
         return run(
@@ -197,7 +199,7 @@ def firewall():
             "--",
             "python",
             "-c",
-            "import socket;s=socket.socket();s.settimeout(1);print(s.connect_ex(('pg',5432)))",
+            f"import socket;s=socket.socket();s.settimeout(1);print(s.connect_ex(('{address}',5432)))",
         )
 
     original = get("networkpolicy", rule)["spec"]["ingress"]
@@ -270,7 +272,7 @@ def observe():
                 "--interface",
                 source,
                 "--cacert",
-                "/tls/tls.crt",
+                "/tls/ca.crt",
                 "-o",
                 "/dev/null",
                 "-w",

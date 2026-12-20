@@ -1,0 +1,6 @@
+{
+  "edge.crt": "edge.crt: OK",
+  "edge-previous.crt": "CN=localhost\nerror 23 at 0 depth lookup: certificate revoked\nerror edge-previous.crt: verification failed",
+  "receiver.crt": "receiver.crt: OK",
+  "receiver-previous.crt": "CN=host.docker.internal\nerror 23 at 0 depth lookup: certificate revoked\nerror receiver-previous.crt: verification failed"
+}

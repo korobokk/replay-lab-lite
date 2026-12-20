@@ -1,0 +1,66 @@
+{
+  "Доступность": {
+    "expression": "up",
+    "series": 20
+  },
+  "Минуты": {
+    "expression": "replay_minutes_processed_total",
+    "series": 2
+  },
+  "Закрытые сделки": {
+    "expression": "replay_trades_closed_total",
+    "series": 2
+  },
+  "Экспорт": {
+    "expression": "replay_exports_completed_total",
+    "series": 3
+  },
+  "Кеш": {
+    "expression": "replay_cache_total",
+    "series": 2
+  },
+  "Балансировка": {
+    "expression": "haproxy_server_http_requests_total",
+    "series": 2
+  },
+  "Память Redis": {
+    "expression": "redis_memory_used_bytes",
+    "series": 1
+  },
+  "Соединения с БД": {
+    "expression": "pg_stat_database_numbackends",
+    "series": 10
+  },
+  "Очередь": {
+    "expression": "rabbitmq_queue_messages",
+    "series": 3
+  },
+  "HTTP запросы в секунду": {
+    "expression": "rate(lab_edge_total{kind=\"requests\"}[1m])",
+    "series": 1
+  },
+  "Время ответа API, с": {
+    "expression": "haproxy_server_response_time_average_seconds",
+    "series": 2
+  },
+  "Ошибки HTTP за 2 мин": {
+    "expression": "increase(lab_edge_total{kind=~\"4xx|5xx\"}[2m])",
+    "series": 2
+  },
+  "Блокировки WAF за 2 мин": {
+    "expression": "increase(lab_edge_total{kind=~\"method|limited|type\"}[2m])",
+    "series": 3
+  },
+  "Задержка репликации, с": {
+    "expression": "pg_replication_lag_seconds",
+    "series": 2
+  },
+  "Доставка уведомлений": {
+    "expression": "replay_notifications_total",
+    "series": 3
+  },
+  "Активные правила": {
+    "expression": "ALERTS{alertstate=\"firing\"}",
+    "series": 2
+  }
+}

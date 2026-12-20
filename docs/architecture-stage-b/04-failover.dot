@@ -1,0 +1,29 @@
+digraph ha {
+graph[bgcolor="#FFFFFF",fontname="Arial Bold",fontsize=25,fontcolor="#102D69",labelloc=t,labeljust=l,nodesep=.42,ranksep=.68,pad=.32,splines=polyline,margin=0,color="#BACDE3",penwidth=1.5,style=rounded,dpi=156]
+node[shape=box,fontname="Arial",fontcolor="#102D69",fontsize=16,penwidth=1.55,margin="0.22,0.15",style="rounded,filled",fillcolor="#EFF4FC",color="#A5BFDD"]
+edge[fontname="Arial",fontsize=13,fontcolor="#334D76",penwidth=1.6,color="#34578E",arrowsize=.78]
+label="04   Отказ процесса и восстановление"
+rankdir=TB
+subgraph cluster_pg{
+margin=20
+fontsize=17
+label="PostgreSQL   /   управляемое переключение"
+p1[label="Контрольная сессия № 8\nРеплика получила запись"]
+p2[label="Скрипт изолирует сервис pg\nи останавливает основной процесс",fillcolor="#FFECE7"]
+p3[label="Повышение standby\nПереключение сервиса pg"]
+p4[label="API читает сессию и записывает ордер\n4,52 с в опыте 13 декабря",fillcolor="#D8F3EE"]
+p5[label="Прежний узел возвращается как реплика"]
+p1->p2->p3->p4->p5
+}
+subgraph cluster_mq{
+margin=20
+fontsize=17
+label="RabbitMQ   /   автоматические выборы"
+q1[label="Worker остановлен\nБрокер подтвердил задание № 6"]
+q2[label="Остановка лидера mq-0",fillcolor="#FFECE7"]
+q3[label="Узлы mq-1 и mq-2 сохраняют кворум\nНовый лидер: mq-1"]
+q4[label="Новое задание № 7\nПовторный запуск worker"]
+q5[label="Обе выгрузки готовы\nСодержимое файлов совпало",fillcolor="#D8F3EE"]
+q1->q2->q3->q4->q5
+}
+}

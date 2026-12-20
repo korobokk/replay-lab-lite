@@ -1,0 +1,33 @@
+digraph csv {
+graph[bgcolor="#FFFFFF",fontname="Arial Bold",fontsize=25,fontcolor="#102D69",labelloc=t,labeljust=l,nodesep=.42,ranksep=.68,pad=.32,splines=polyline,margin=0,color="#BACDE3",penwidth=1.5,style=rounded,dpi=156]
+node[shape=box,fontname="Arial",fontcolor="#102D69",fontsize=16,penwidth=1.55,margin="0.22,0.15",style="rounded,filled",fillcolor="#EFF4FC",color="#A5BFDD"]
+edge[fontname="Arial",fontsize=13,fontcolor="#334D76",penwidth=1.6,color="#34578E",arrowsize=.78]
+label="03   Экспорт журнала через RabbitMQ"
+rankdir=TB
+subgraph cluster_api {
+{rank=same;api;out;pub}
+margin=20
+fontsize=17
+label="Публикация"
+api[label="FastAPI\nЗапрос на экспорт",fillcolor="#122E69",fontcolor=white]
+out[label="PostgreSQL\nexport_jobs: queued"]
+pub[label="Издатель\nПодтверждение брокера"]
+api->out[label="граница сделок\nи формат времени"]
+out->pub[label="ID задания"]
+}
+mq[label="Очередь journal\nКворум из 3 узлов",fillcolor="#D8F3EE"]
+pub->mq[label="публикация"]
+subgraph cluster_wr {
+{rank=same;worker;db;file}
+labelloc=b
+margin=20
+fontsize=17
+label="Подготовка файла"
+worker[label="Worker\nБлокировка задания"]
+db[label="PostgreSQL\nCSV и статус done",fillcolor="#D8F3EE"]
+file[label="Клиент\nСкачивание CSV"]
+worker->db[label="commit"]
+db->file[label="через API"]
+}
+mq->worker[label="доставка и ACK после commit",dir=both]
+}

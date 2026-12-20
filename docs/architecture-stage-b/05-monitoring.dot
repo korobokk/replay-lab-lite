@@ -1,0 +1,43 @@
+digraph mon {
+graph[bgcolor="#FFFFFF",fontname="Arial Bold",fontsize=25,fontcolor="#102D69",labelloc=t,labeljust=l,nodesep=.42,ranksep=.68,pad=.32,splines=polyline,margin=0,color="#BACDE3",penwidth=1.5,style=rounded,dpi=156]
+node[shape=box,fontname="Arial",fontcolor="#102D69",fontsize=16,penwidth=1.55,margin="0.22,0.15",style="rounded,filled",fillcolor="#EFF4FC",color="#A5BFDD"]
+edge[fontname="Arial",fontsize=13,fontcolor="#334D76",penwidth=1.6,color="#34578E",arrowsize=.78]
+label="05   Метрики, оповещения и журналы"
+rankdir=TB
+subgraph cluster_k {
+margin=20
+fontsize=17
+label="Пространство lite в Kubernetes"
+services[label="20 целей\nСервисы и экспортёры"]
+prom[label="Prometheus\nОпрос раз в 5 секунд",fillcolor="#122E69",fontcolor=white]
+graf[label="Grafana\n16 панелей"]
+am[label="Alertmanager\nГруппировка сигналов"]
+notify[label="Получатель webhook\nfiring и resolved"]
+logs[label="Fluent Bit\nКроме собственных логов"]
+pod[label="Журналы подов"]
+services->prom[label="метрики"]
+prom->graf[label="данные"]
+prom->am[label="правила"]
+am->notify[label="HTTP"]
+notify->logs[label="статус",constraint=false]
+pod->logs[label="stdout и stderr"]
+}
+subgraph cluster_pc{
+margin=20
+fontsize=17
+labelloc=b
+label="Тот же компьютер, вне кластера"
+receiver[label="Приёмник HTTPS\nТокен и фильтрация"]
+feed[label="Файл JSONL\nРотация",fillcolor="#D8F3EE"]
+splunk[label="Splunk Free\nПоиск по export_id"]
+ls[label="Logstash"]
+es[label="Elasticsearch\nи Kibana"]
+gl[label="Graylog\nOpenSearch и MongoDB"]
+receiver->feed
+feed->splunk
+feed->ls
+ls->es
+ls->gl[label="GELF"]
+}
+logs->receiver[label="HTTPS 9448"]
+}

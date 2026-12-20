@@ -1,0 +1,30 @@
+[
+  {
+    "rule": "WAFBlocksBurst",
+    "status": "firing",
+    "severity": "warning",
+    "startsAt": "2026-12-20T13:06:46.868Z",
+    "fingerprint": "586999b4f3c4cf7b"
+  },
+  {
+    "rule": "BackendUnavailable",
+    "status": "firing",
+    "severity": "alert",
+    "startsAt": "2026-12-20T13:07:26.868Z",
+    "fingerprint": "527ca03f24be28a1"
+  },
+  {
+    "rule": "BackendUnavailable",
+    "status": "resolved",
+    "severity": "alert",
+    "startsAt": "2026-12-20T13:07:26.868Z",
+    "fingerprint": "527ca03f24be28a1"
+  },
+  {
+    "rule": "WAFBlocksBurst",
+    "status": "resolved",
+    "severity": "warning",
+    "startsAt": "2026-12-20T13:06:46.868Z",
+    "fingerprint": "586999b4f3c4cf7b"
+  }
+]

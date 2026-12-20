@@ -8,6 +8,7 @@ import logging
 from logging.handlers import RotatingFileHandler
 import os
 import ssl
+from feed import forward, stream
 
 base = Path(__file__).resolve().parents[1]
 folder = base / ".local"
@@ -15,6 +16,7 @@ cfg = json.loads((base / "infrastructure/lab.json").read_text())
 key = "Bearer " + json.loads((folder / "credentials.json").read_text())["logs"]
 out = logging.getLogger("logs")
 out.setLevel(logging.INFO)
+analysis = stream()
 out.addHandler(
     RotatingFileHandler(
         folder / "events.jsonl", maxBytes=16_000_000, backupCount=3, encoding="utf-8"
@@ -48,6 +50,7 @@ class Handler(BaseHTTPRequestHandler):
             ):
                 continue
             out.info(json.dumps(event, ensure_ascii=False))
+            forward(analysis, event)
         self.send_response(200)
         self.end_headers()
 
@@ -60,6 +63,6 @@ if __name__ == "__main__":
         (os.getenv("RECEIVER_BIND", "127.0.0.1"), cfg["log_port"]), Handler
     )
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-    ctx.load_cert_chain(folder / "tls.crt", folder / "tls.key")
+    ctx.load_cert_chain(folder / "pki/receiver.crt", folder / "pki/receiver.key")
     server.socket = ctx.wrap_socket(server.socket, server_side=True)
     server.serve_forever()
